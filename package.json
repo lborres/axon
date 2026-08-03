@@ -8,11 +8,13 @@
     "pnpm": ">=9"
   },
   "scripts": {
+    "build:client": "turbo build --filter=@axon/web",
     "build": "turbo build",
     "clean:workspace": "turbo run clean",
     "clean": "git clean -xdf node_modules",
     "dev:client": "concurrently \"turbo dev\" \"turbo dev:client\"",
-    "dev": "concurrently \"turbo dev\"",
+    "dev:web": "concurrently -n client,server -c green,blue --kill-others-on-fail \"pnpm turbo dev --filter=@axon/web\" \"pnpm turbo dev --filter=@axon/server\"",
+    "dev": "concurrently -n client,server -c green,blue --kill-others-on-fail \"pnpm turbo dev --filter=@axon/web\" \"pnpm turbo dev --filter=@axon/server\"",
     "fmt:fix": "turbo run fmt --continue -- --write --cache --cache-location .cache/.prettiercache",
     "fmt": "turbo run fmt --continue -- --cache --cache-location .cache/.prettiercache",
     "lint:fix": "turbo run lint --continue -- --fix --cache --cache-location .cache/.eslintcache",
